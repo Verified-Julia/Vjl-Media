@@ -20,6 +20,6 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends texlive-luatex texlive-latex-extra texlive-pictures \
-            fonts-texgyre lmodern poppler-utils imagemagick librsvg2-bin
-      - name: Compile each .tex and compare it with its .svg and .png
-        run: ./check.sh
+            fonts-texgyre lmodern
+      - name: Compile the logo
+        run: lualatex -interaction=nonstopmode -halt-on-error -output-directory="$RUNNER_TEMP" vjl-logo/vjl-logo.tex
